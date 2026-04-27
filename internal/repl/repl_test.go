@@ -41,7 +41,7 @@ func TestCleanInput(t *testing.T) {
 	}
 
 	for i, tc := range cases {
-		actual := cleanInput(tc.input)
+		actual := CleanInput(tc.input)
 		len_actual := len(actual)
 		len_expected := len(tc.expected)
 		if len_actual != len_expected {
