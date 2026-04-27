@@ -1,25 +1,16 @@
 package main
 
 import (
-	"bufio"
-	"fmt"
-	"os"
+	"time"
 
+	"github.com/Dzar87/pokedexcli/internal/pokeapi"
 	"github.com/Dzar87/pokedexcli/internal/repl"
 )
 
 func main() {
-	scanner := bufio.NewScanner(os.Stdin)
-	commands := repl.Commands()
-	for {
-		fmt.Print("Pokedex > ")
-		scanner.Scan()
-		input := repl.CleanInput(scanner.Text())
-		if len(input) != 0 {
-			command, exists := commands[input[0]]
-			if exists {
-				command.Callback()
-			}
-		}
+	pokeClient := pokeapi.NewClient(5 * time.Second)
+	cfg := &repl.ReplConfig{
+		PokeapiClient: pokeClient,
 	}
+	repl.StartRepl(cfg)
 }
