@@ -24,8 +24,8 @@ vet:
 
 @PHONY: fmt
 fmt:
-	test -z "$(shell go fmt ./cmd/... ./internal/...)"
+	test -z "$(shell go fmt . ./internal/...)"
 
 @PHONY: build
 build:
-	go build ./cmd/... ./internal/...
+	go build . ./internal/...
