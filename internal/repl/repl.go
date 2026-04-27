@@ -6,7 +6,7 @@ import (
 	"os"
 	"strings"
 
-	"github.com/Dzar87/pokeapicli/internal/pokeapi"
+	"github.com/Dzar87/pokedexcli/internal/pokeapi"
 )
 
 type ReplConfig struct {
