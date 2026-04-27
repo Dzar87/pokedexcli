@@ -25,3 +25,7 @@ vet:
 @PHONY: fmt
 fmt:
 	go fmt $(testfile)
+
+@PHONY: build
+build:
+	go build ./cmd/... ./internal/...
