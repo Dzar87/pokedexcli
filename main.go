@@ -10,11 +10,16 @@ import (
 
 func main() {
 	scanner := bufio.NewScanner(os.Stdin)
+	commands := repl.Commands()
 	for {
 		fmt.Print("Pokedex > ")
 		scanner.Scan()
-		input := scanner.Text()
-		output := repl.CleanInput(input)
-		fmt.Printf("Your command was: %s\n", output[0])
+		input := repl.CleanInput(scanner.Text())
+		if len(input) != 0 {
+			command, exists := commands[input[0]]
+			if exists {
+				command.Callback()
+			}
+		}
 	}
 }
