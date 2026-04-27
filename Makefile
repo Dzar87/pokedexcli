@@ -24,7 +24,7 @@ vet:
 
 @PHONY: fmt
 fmt:
-	go fmt $(testfile)
+	test -z "$(shell go fmt ./cmd/... ./internal/...)"
 
 @PHONY: build
 build:
