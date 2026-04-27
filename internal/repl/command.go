@@ -56,6 +56,7 @@ func commandMapForward(cfg *ReplConfig) error {
 	if err != nil {
 		return err
 	}
+
 	cfg.nextLocationsURL = locationsResponse.Next
 	cfg.prevLocationsURL = locationsResponse.Previous
 
