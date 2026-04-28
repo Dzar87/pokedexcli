@@ -16,6 +16,11 @@ type cliCommand struct {
 
 func Commands() map[string]cliCommand {
 	return map[string]cliCommand{
+		"pokedex": {
+			name:        "pokedex",
+			description: "List your Pokémon",
+			Callback:    commandPokedex,
+		},
 		"inspect": {
 			name:        "inspect <pokemon_name>",
 			description: "View details about a caught Pokémon",
@@ -164,5 +169,13 @@ func commandInspect(cfg *ReplConfig, args ...string) error {
 		fmt.Printf("- %s\n", _type.Type.Name)
 	}
 
+	return nil
+}
+
+func commandPokedex(cfg *ReplConfig, args ...string) error {
+	fmt.Println("Your Pokedex:")
+	for k, _ := range cfg.CaughtPokemon {
+		fmt.Println(" -", k)
+	}
 	return nil
 }
