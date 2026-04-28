@@ -28,8 +28,12 @@ func StartRepl(cfg *ReplConfig) {
 		input := CleanInput(scanner.Text())
 		if len(input) != 0 {
 			command, exists := commands[input[0]]
+			args := []string{}
+			if len(input) > 1 {
+				args = input[1:]
+			}
 			if exists {
-				if err := command.Callback(cfg); err != nil {
+				if err := command.Callback(cfg, args...); err != nil {
 					fmt.Println(err)
 				}
 				continue
