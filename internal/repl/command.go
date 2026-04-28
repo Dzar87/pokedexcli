@@ -16,9 +16,14 @@ type cliCommand struct {
 
 func Commands() map[string]cliCommand {
 	return map[string]cliCommand{
+		"inspect": {
+			name:        "inspect <pokemon_name>",
+			description: "View details about a caught Pokémon",
+			Callback:    commandInspect,
+		},
 		"catch": {
 			name:        "catch <pokemon_name>",
-			description: "Catch a pokemon",
+			description: "Catch a Pokémon",
 			Callback:    commandCatch,
 		},
 		"explore": {
@@ -133,5 +138,31 @@ func commandCatch(cfg *ReplConfig, args ...string) error {
 	}
 	fmt.Printf("%s was caught!\n", name)
 	cfg.CaughtPokemon[pokemon.Name] = pokemon
+	return nil
+}
+
+func commandInspect(cfg *ReplConfig, args ...string) error {
+	if len(args) != 1 {
+		return errors.New("you must provide a pokemon name")
+	}
+
+	name := strings.ToLower(args[0])
+	pokemon, ok := cfg.CaughtPokemon[name]
+	if !ok {
+		fmt.Println("you have not caught that pokemon")
+	}
+
+	fmt.Printf("Name: %s\n", pokemon.Name)
+	fmt.Printf("Height: %d\n", pokemon.Height)
+	fmt.Printf("Weight: %d\n", pokemon.Weight)
+	fmt.Println("Stats:")
+	for _, stat := range pokemon.Stats {
+		fmt.Printf("-%s: %d\n", stat.Stat.Name, stat.BaseStat)
+	}
+	fmt.Println("Types:")
+	for _, _type := range pokemon.Types {
+		fmt.Printf("- %s\n", _type.Type.Name)
+	}
+
 	return nil
 }
