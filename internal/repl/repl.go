@@ -13,6 +13,7 @@ type ReplConfig struct {
 	PokeapiClient    pokeapi.Client
 	nextLocationsURL *string
 	prevLocationsURL *string
+	CaughtPokemon    map[string]pokeapi.Pokemon
 }
 
 func CleanInput(text string) []string {

@@ -3,7 +3,9 @@ package repl
 import (
 	"errors"
 	"fmt"
+	"math/rand"
 	"os"
+	"strings"
 )
 
 type cliCommand struct {
@@ -14,6 +16,11 @@ type cliCommand struct {
 
 func Commands() map[string]cliCommand {
 	return map[string]cliCommand{
+		"catch": {
+			name:        "catch <pokemon_name>",
+			description: "Catch a pokemon",
+			Callback:    commandCatch,
+		},
 		"explore": {
 			name:        "explore <location_name>",
 			description: "Explore a location",
@@ -107,5 +114,24 @@ func commandExplore(cfg *ReplConfig, args ...string) error {
 		fmt.Printf("- %s\n", encounter.Pokemon.Name)
 	}
 
+	return nil
+}
+
+func commandCatch(cfg *ReplConfig, args ...string) error {
+	if len(args) != 1 {
+		return errors.New("you must provide a pokemon name")
+	}
+	name := strings.ToLower(args[0])
+	pokemon, err := cfg.PokeapiClient.GetPokemon(name)
+	if err != nil {
+		return err
+	}
+	fmt.Printf("Throwing a Pokeball at %s...\n", name)
+	if rand.Intn(pokemon.BaseExperience) > 40 {
+		fmt.Printf("%s escaped!\n", name)
+		return nil
+	}
+	fmt.Printf("%s was caught!\n", name)
+	cfg.CaughtPokemon[pokemon.Name] = pokemon
 	return nil
 }
